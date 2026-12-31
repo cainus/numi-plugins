@@ -2,6 +2,14 @@
 
 Plugins for Numi Cube, each in a folder of its own.
 
+## Contents
+
+- [Agent branch](#agent-branch): Select text in a Claude Code chat and carry on in a second chat that remembers the first.
+- [Explain links](#explain-links): Select words in a note or chat to get a note explaining them. The same words then link to it.
+- [Fan-out](#fan-out): Select a list in a Claude Code chat to open one branch per item, and write to them all from one card. Needs Agent branch.
+- [Note summary](#note-summary): Show a long note as a shorter summary, from 15 words up, without changing the note.
+- [Install](#install): Copy a plugin into your vault, then review and trust it.
+
 ## Plugins
 
 <!-- One "### Title" section per plugin, in alphabetical order. Keep the marker lines. -->
