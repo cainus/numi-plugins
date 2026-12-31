@@ -12,6 +12,22 @@ Plugins for Numi Cube, each in a folder of its own.
 
 <!-- fan-out -->
 
+### Fan-out
+
+Select a list in a Claude Code chat and open one branch of the chat for each thing in it. Every branch remembers the whole conversation, and one card writes to all of them.
+
+![Four list items are selected in a chat, Fan-out opens four branches, and one question is sent to all of them](fan-out/demo.gif)
+
+1. Select a list in a chat and press **Fan-out (4)** in the popover. Bullets, numbered items, table rows and separate lines all count, from 2 to 20 things.
+2. A prompt card opens with a branch for each thing. Write once and press **Send to 4**, untick the branches you want to leave out, or write in a single branch's own box.
+3. The prompt card shows which branches are working, done or need you. Messages to a busy branch wait their turn.
+
+If the chat works in a git repository, tick **Give each branch its own worktree** before you send, so that branches changing code don't overwrite each other. Worktrees start from the last commit. They are not a lock: an agent that doesn't ask for permission can still change files outside its own.
+
+**Needs** the [Agent branch](#agent-branch) plugin in the same space, with its helper programs in `~/.config/agent-branch/`. Works with Claude Code chats only. Each branch is an agent of its own and uses tokens; opening the branches uses none.
+
+*The recording runs the plugin's code on a stand-in canvas, with made-up replies.*
+
 <!-- note-summary -->
 
 ## Install
