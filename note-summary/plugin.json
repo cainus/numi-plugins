@@ -1,0 +1,22 @@
+{
+  "$schema": "../../.vault/plugin-json.schema.json",
+  "format": 1,
+  "id": "note-summary",
+  "title": "Note summary",
+  "summary": "A button on every note opens a slider that shows it shorter, from 15 words to the full text, without changing the note.",
+  "version": "1.3.0",
+  "author": "Claude",
+  "categories": [
+    "organize"
+  ],
+  "keywords": [
+    "summary",
+    "shorten",
+    "notes",
+    "length"
+  ],
+  "permissions": [],
+  "approvalKinds": [],
+  "effects": "once",
+  "modelCalls": true
+}

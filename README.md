@@ -30,6 +30,23 @@ If the chat works in a git repository, tick **Give each branch its own worktree*
 
 <!-- note-summary -->
 
+### Note summary
+
+Shows a long note at the length you want to read, without changing the note.
+
+![A note shown in full, then as a 100-word summary, then as a 15-word one, then in full again](note-summary/demo.gif)
+
+1. Press the button in the upper right corner of a note.
+2. Pick a length: 15, 50, 100 or 250 words, 10%, or 100% for the full text. Only lengths shorter than the note are offered.
+3. The summary takes the note's place on the canvas, and the button shows which length you see.
+
+- **The note's file is never changed.** Pick 100% to see the full text again.
+- **It keeps up with edits.** Change a summarized note and it is summarized again shortly after you stop writing.
+- **The title stays** above the summary and is not counted.
+- **It uses the app's AI**, so the note's text goes to the model and each new summary is a model call. Summaries already made are reused.
+
+It needs no helper programs. The recording runs the plugin's own code on a test page with a made-up note; the summaries are real AI output.
+
 ## Install
 
 1. Copy the plugin's folder into `plugins/` inside your vault.
