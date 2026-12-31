@@ -8,7 +8,43 @@ Plugins for Numi Cube, each in a folder of its own.
 
 <!-- agent-branch -->
 
+### Agent branch
+
+Select text in a Claude Code chat and press **Branch**. A second chat opens beside it that remembers the whole conversation, so you can follow up on one point without steering the original off course.
+
+![Selecting a line in a chat, pressing Branch, and asking a follow-up in the new chat that opens beside it](agent-branch/demo.gif)
+
+- **The original stays as it was.** The branch starts from a copy of the Claude Code session, and making it uses no tokens.
+- **Nothing is sent until you write.** Your first message includes the text you selected.
+- **The copy holds the whole conversation so far**, not just the part up to your selection.
+- **A branch keeps the original chat's permission mode.** The card can't answer permission requests. When one comes up, it offers a command that carries the chat on in a terminal.
+- **Replies appear when they are finished.** The agent's steps are not shown.
+
+**Needs** macOS, Numi Cube in `/Applications`, and Claude Code with the Numi Cube skill installed. Works with Claude Code chats only.
+
+It runs one small helper program, `fork.mjs`, which copies the chat's session. The app asks you to approve it the first time. To install it, run this in your copy of this repo:
+
+```bash
+mkdir -p ~/.config/agent-branch && cp agent-branch/helpers/fork.mjs ~/.config/agent-branch/
+```
+
+*The recording runs the plugin's code on a stand-in canvas, with made-up replies.*
+
 <!-- explain-links -->
+
+### Explain links
+
+Select words you don't know and get a note that explains them. From then on, those words link to their note.
+
+![Selecting a word in a note, pressing Explain, and later clicking the same word in another note to jump to its explanation](explain-links/demo.gif)
+
+1. Select text in a note or a chat and press **Explain**.
+2. The app's AI writes a note about it, using the cards in your space as context, and places it nearby.
+3. The same words are underlined wherever they appear in the space's notes and chats. Click one to go to its note.
+
+It uses the app's AI, so the selected text and context from your space go to the model, and each new explanation is a model call. It needs no helper programs.
+
+*The recording runs the plugin's code on a stand-in canvas, with a pre-written answer.*
 
 <!-- fan-out -->
 
@@ -22,9 +58,11 @@ Select a list in a Claude Code chat and open one branch of the chat for each thi
 2. A prompt card opens with a branch for each thing. Write once and press **Send to 4**, untick the branches you want to leave out, or write in a single branch's own box.
 3. The prompt card shows which branches are working, done or need you. Messages to a busy branch wait their turn.
 
-If the chat works in a git repository, tick **Give each branch its own worktree** before you send, so that branches changing code don't overwrite each other. Worktrees start from the last commit. They are not a lock: an agent that doesn't ask for permission can still change files outside its own.
+If a branch stops to ask for permission, the prompt card says so, and **Show** takes you to it.
 
-**Needs** the [Agent branch](#agent-branch) plugin in the same space, with its helper programs in `~/.config/agent-branch/`. Works with Claude Code chats only. Each branch is an agent of its own and uses tokens; opening the branches uses none.
+**Use it for work whose answers stand on their own**, such as questions, research, comparisons and drafts. All branches run in the same folder, so it is a poor fit for changing code or for several branches working on the same files.
+
+**Needs** the [Agent branch](#agent-branch) plugin in the same space, with its helper program in `~/.config/agent-branch/`. Works with Claude Code chats only. Each branch is an agent of its own and uses tokens; opening the branches uses none.
 
 *The recording runs the plugin's code on a stand-in canvas, with made-up replies.*
 

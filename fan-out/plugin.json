@@ -4,7 +4,7 @@
   "id": "fan-out",
   "title": "Fan-out",
   "summary": "Select a list in a Claude Code chat and press Fan-out to open one branch of the chat for each thing in it, with one box that writes to them all. Needs the Agent branch plugin.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Claude",
   "categories": ["create"],
   "keywords": ["fan-out", "branch", "fork", "list", "chat", "agent", "claude"],

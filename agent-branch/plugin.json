@@ -1,0 +1,14 @@
+{
+  "$schema": "../../.vault/plugin-json.schema.json",
+  "format": 1,
+  "id": "agent-branch",
+  "title": "Agent branch",
+  "summary": "Select text in a Claude Code chat and press Branch to carry on in a second chat that remembers the first.",
+  "version": "1.2.0",
+  "author": "Claude",
+  "categories": ["create"],
+  "keywords": ["branch", "fork", "chat", "agent", "claude"],
+  "permissions": ["codingAgents"],
+  "approvalKinds": ["managed-process"],
+  "effects": "per-computer"
+}

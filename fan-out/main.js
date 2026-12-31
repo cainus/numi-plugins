@@ -2,10 +2,11 @@
  * Select a list in a Claude Code chat and press Fan-out: one branch of the chat opens for each
  * thing in the list, side by side on the canvas, each starting from a copy of the whole
  * conversation. One card in front of them writes to all of them, or to the ones you tick; each
- * branch also has its own box. When the chat works in a git repository, that card can ask for a
- * worktree for each branch, which Agent branch makes with your first message. The branches are cards of the Agent branch plugin, which must be on in the same
- * space. To copy the conversation it runs Agent branch's small program on this computer
- * (~/.config/agent-branch/fork.mjs). Nothing is sent to an agent until you write.
+ * branch also has its own box. It suits work whose answers stand on their own, such as questions
+ * and research: every branch runs in the same folder as the original chat. The branches are cards
+ * of the Agent branch plugin, which must be on in the same space. To copy the conversation it runs
+ * Agent branch's small program on this computer (~/.config/agent-branch/fork.mjs). Nothing is sent
+ * to an agent until you write.
  */
 import { createShapeId } from "tldraw"
 import { CARD, FanOutPromptUtil, PROMPT_SIZE, PROMPT_TYPE } from "./prompt.js"
@@ -31,7 +32,7 @@ export default function fanOut(ctx) {
   const wait = (ms) => new Promise((next) => setTimeout(next, ms))
   const fail = (reason) => notify("Couldn't fan out this chat", { tone: "error", description: String(reason).slice(0, 300) })
 
-  /** Copies the conversation once for each title: the new sessions' ids, in the same order, and the repository. */
+  /** Copies the conversation once for each title: the new sessions' ids, in the same order. */
   async function copySessions(agentSessionId, titles) {
     const requestId = crypto.randomUUID()
     await temp.set("request.json", { requestId, agentSessionId, titles })
@@ -41,14 +42,14 @@ export default function fanOut(ctx) {
       const result = await temp.get("result.json").catch(() => undefined)
       if (result?.requestId === requestId) {
         if (!result.ok) throw new Error(result.error)
-        return result
+        return result.branchIds
       }
       await wait(250)
     }
     throw new Error("Copying the conversation took too long.")
   }
 
-  async function placeCards({ agentSessionId, title, things }, { branchIds, repo }) {
+  async function placeCards({ agentSessionId, title, things }, branchIds) {
     const source = editor.getCurrentPageShapes().find((shape) => shape.type === "agent-session-marker" && shape.props.sessionId === agentSessionId)
     const rows = Math.min(things.length, ROWS)
     const columns = Math.ceil(things.length / rows)
@@ -72,7 +73,7 @@ export default function fanOut(ctx) {
     })
     const prompt = { x: area.x, y: area.y + (size.h - PROMPT_SIZE.h) / 2 }
     const promptId = createShapeId()
-    editor.createShape({ id: promptId, type: PROMPT_TYPE, ...prompt, props: { ...PROMPT_SIZE, title, branches: ids.map((id) => ({ id, isOn: true })), repo } })
+    editor.createShape({ id: promptId, type: PROMPT_TYPE, ...prompt, props: { ...PROMPT_SIZE, title, branches: ids.map((id) => ({ id, isOn: true })) } })
     if (source) helpers.createArrowBetweenShapes(source.id, promptId)
     // Only to the first column, and from edge to edge: the canvas keeps arrows above the cards.
     for (const id of ids.slice(0, rows)) {
@@ -99,8 +100,8 @@ export default function fanOut(ctx) {
     isBusy = true
     try {
       const titles = things.map((thing) => `${thing.split("\n")[0].slice(0, 60)} · branch of ${title}`.slice(0, 120))
-      const made = await copySessions(agentSessionId, titles)
-      if (!signal.aborted) await placeCards(picked, made)
+      const branchIds = await copySessions(agentSessionId, titles)
+      if (!signal.aborted) await placeCards(picked, branchIds)
     } catch (error) {
       if (!signal.aborted) fail(error.message)
     } finally {
